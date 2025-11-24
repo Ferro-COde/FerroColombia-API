@@ -1,0 +1,47 @@
+{
+    "id_jugador":45,
+    "id_sesion":56, 
+    "tiempo_sesion":{
+        "t_inicio":"2025-10-26 14:35:10.543",
+        "t_final":"2025-10-26 15:05:59.56"
+    },
+    "total_puntaje":731982,
+    "total_estrellas":{
+        "total_est_destinos": 8,
+        "total_est_tiempo": 5,
+        "total_est_presupuesto": 1,
+        "total__est_vida": 3
+    },
+    "historial_niveles_hechos":[
+        {
+            "nivel":1,
+            "tiempo_nivel":{
+                "t_inicio":"2025-10-26 14:35:10.543",
+                "t_final":"2025-10-26 15:05:59.56"
+            },
+            "intentos":2,
+            "puntaje":731982,
+            "estrellas":{
+                "est_destinos": true,
+                "est_tiempo": true,
+                "est_presupuesto": false,
+                "vida": false
+            }
+        },
+        {
+            "nivel":2,
+            "tiempo_nivel":{
+                "t_inicio":"2025-10-26 14:35:10.543",
+                "t_final":"2025-10-26 15:05:59.56"
+            },
+            "intentos":5,
+            "puntaje":531182,
+            "estrellas":{
+                "est_destinos": true,
+                "est_tiempo": true,
+                "est_presupuesto": true,
+                "vida": false
+            }
+        }
+    ]
+}
