@@ -63,6 +63,26 @@ def create_report(report: schemas.GameSessionPayload, db: Session = Depends(get_
 
     return {"status": "success", "message": "Reporte guardado correctamente", "internal_id": db_session.id}
 
+@app.post("/analytics/log-level", status_code=status.HTTP_201_CREATED)
+def log_level_attempt(log: schemas.LevelLogCreate, db: Session = Depends(get_db)):
+    db_log = models.LevelLog(
+        player_id=log.playerID,
+        session_id=log.sessionID,
+        level_number=log.levelNumber,
+        status=log.status,
+        cause_of_failure=log.causeOfFailure,
+        score=log.score,
+        duration_seconds=log.durationSeconds,
+        budget_used=log.budgetUsed,
+        train_travel_time=log.trainTravelTime,
+        click_data=log.clickData,
+        timestamp=log.timestamp
+    )
+    db.add(db_log)
+    db.commit()
+    db.refresh(db_log)
+    return {"status": "logged", "id": db_log.id}
+
 @app.get("/")
 def read_root():
     return {"message": "API de Juego funcionando correctamente"}

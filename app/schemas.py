@@ -27,3 +27,16 @@ class GameSessionPayload(BaseModel):
 
     class Config:
         from_attributes = True
+
+class LevelLogCreate(BaseModel):
+    playerID: str
+    sessionID: str
+    levelNumber: int
+    status: str
+    causeOfFailure: Optional[str] = None
+    score: int
+    durationSeconds: float
+    budgetUsed: float
+    trainTravelTime: float
+    clickData: Optional[List[dict]] = None # Lista de {x: 120, y: 500}
+    timestamp: datetime

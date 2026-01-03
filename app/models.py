@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, DateTime, Boolean, Float, ForeignKey
+from sqlalchemy import Column, Integer, String, DateTime, Boolean, Float, ForeignKey, JSON
 from sqlalchemy.orm import relationship
 from .database import Base
 
@@ -43,3 +43,24 @@ class LevelAttempt(Base):
     star_4 = Column(Boolean, default=False)
 
     session = relationship("GameSession", back_populates="levels")
+
+class LevelLog(Base):
+    __tablename__ = "level_logs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    player_id = Column(String, index=True)
+    session_id = Column(String) # ID único de la sesión de Unity (Guid)
+    
+    level_number = Column(Integer)
+    status = Column(String) # "Victoria", "Derrota", "Abandono"
+    cause_of_failure = Column(String, nullable=True) # "Descarrilamiento", "Bancarrota", etc.
+    
+    score = Column(Integer) # Puntaje obtenido (incluso si perdió)
+    duration_seconds = Column(Float) # Tiempo jugado en este intento
+    budget_used = Column(Float) # Dinero gastado
+    train_travel_time = Column(Float) # Tiempo específico del tren moviéndose
+    
+    # Mapa de calor: Guardaremos una lista de coordenadas [(x,y), (x,y)] como JSON
+    click_data = Column(JSON, nullable=True) 
+    
+    timestamp = Column(DateTime)
