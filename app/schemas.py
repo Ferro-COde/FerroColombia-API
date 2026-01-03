@@ -1,39 +1,29 @@
-from pydantic import BaseModel
-from typing import List
+from pydantic import BaseModel, validator
+from typing import List, Optional
 from datetime import datetime
 
-# Sub-modelos para estructuras anidadas
+class LevelData(BaseModel):
+    levelNumber: int
+    score: int
+    estrellasCondiciones: List[bool]
+    completionTime: float
+    completionDate: Optional[datetime] = None
+    levelStart: Optional[datetime] = None
+    levelEnd: Optional[datetime] = None
 
-class TimeRange(BaseModel):
-    t_inicio: datetime
-    t_final: datetime
+    @validator('completionDate', 'levelStart', 'levelEnd', pre=True)
+    def parse_empty_date(cls, v):
+        if isinstance(v, str) and not v.strip():
+            return None
+        return v
 
-class StarsTotal(BaseModel):
-    total_est_destinos: int
-    total_est_tiempo: int
-    total_est_presupuesto: int
-    total__est_vida: int  # Nota: el JSON original tiene doble guion bajo, lo mantenemos para coincidir
-
-class StarsLevel(BaseModel):
-    est_destinos: bool
-    est_tiempo: bool
-    est_presupuesto: bool
-    vida: bool
-
-class LevelReport(BaseModel):
-    nivel: int
-    tiempo_nivel: TimeRange
-    intentos: int
-    puntaje: int
-    estrellas: StarsLevel
-
-class SessionReport(BaseModel):
-    id_jugador: int
-    id_sesion: int
-    tiempo_sesion: TimeRange
-    total_puntaje: int
-    total_estrellas: StarsTotal
-    historial_niveles_hechos: List[LevelReport]
+class GameSessionPayload(BaseModel):
+    playerID: str
+    totalScore: int
+    totalStars: List[int]
+    levelsCompleted: List[LevelData]
+    sessionStart: datetime
+    sessionEnd: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True

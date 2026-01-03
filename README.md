@@ -77,35 +77,30 @@ Registra un nuevo reporte de sesión de juego.
 
 ```json
 {
-    "id_jugador": 45,
-    "id_sesion": 56, 
-    "tiempo_sesion": {
-        "t_inicio": "2025-10-26 14:35:10.543",
-        "t_final": "2025-10-26 15:05:59.56"
-    },
-    "total_puntaje": 731982,
-    "total_estrellas": {
-        "total_est_destinos": 8,
-        "total_est_tiempo": 5,
-        "total_est_presupuesto": 1,
-        "total__est_vida": 3
-    },
-    "historial_niveles_hechos": [
+    "playerID": "b4c8351b-f2ab-48e4-b826-a4a258d12f7c",
+    "totalScore": 9717,
+    "totalStars": [3, 3, 3, 3],
+    "levelsCompleted": [
         {
-            "nivel": 1,
-            "tiempo_nivel": {
-                "t_inicio": "2025-10-26 14:35:10.543",
-                "t_final": "2025-10-26 15:05:59.56"
-            },
-            "intentos": 2,
-            "puntaje": 731982,
-            "estrellas": {
-                "est_destinos": true,
-                "est_tiempo": true,
-                "est_presupuesto": false,
-                "vida": false
-            }
+            "levelNumber": 1,
+            "score": 2984,
+            "estrellasCondiciones": [true, true, true, true],
+            "completionTime": 49.257,
+            "completionDate": "2026-01-02 00:24:32.318",
+            "levelStart": "2026-01-02 22:50:53.854",
+            "levelEnd": "2026-01-02 00:24:32.318"
+        },
+        {
+            "levelNumber": 2,
+            "score": 2955,
+            "estrellasCondiciones": [true, true, true, true],
+            "completionTime": 90.518,
+            "completionDate": "2026-01-02 00:47:44.940",
+            "levelStart": "2026-01-02 00:45:19.142",
+            "levelEnd": "2026-01-02 00:47:44.940"
         }
-    ]
+    ],
+    "sessionStart": "2026-01-02 23:06:26.642",
+    "sessionEnd": "2026-01-02 23:08:27.705"
 }
 ```

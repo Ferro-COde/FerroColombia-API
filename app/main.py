@@ -16,42 +16,40 @@ def get_db():
         db.close()
 
 @app.post("/reportes/", status_code=status.HTTP_201_CREATED)
-def create_report(report: schemas.SessionReport, db: Session = Depends(get_db)):
-    # Verificar si la sesión ya existe (opcional, pero buena práctica si id_sesion es único)
-    existing_session = db.query(models.GameSession).filter(models.GameSession.session_external_id == report.id_sesion).first()
-    if existing_session:
-        raise HTTPException(status_code=400, detail="La sesión con este ID ya ha sido registrada.")
+def create_report(report: schemas.GameSessionPayload, db: Session = Depends(get_db)):
+    # Helper to safely get list item or default
+    def get_star_safe(lst, idx, default):
+        return lst[idx] if idx < len(lst) else default
 
     # Crear objeto GameSession
     db_session = models.GameSession(
-        player_id=report.id_jugador,
-        session_external_id=report.id_sesion,
-        start_time=report.tiempo_sesion.t_inicio,
-        end_time=report.tiempo_sesion.t_final,
-        total_score=report.total_puntaje,
-        total_stars_destinations=report.total_estrellas.total_est_destinos,
-        total_stars_time=report.total_estrellas.total_est_tiempo,
-        total_stars_budget=report.total_estrellas.total_est_presupuesto,
-        total_stars_life=report.total_estrellas.total__est_vida
+        player_id=report.playerID,
+        session_start=report.sessionStart,
+        session_end=report.sessionEnd,
+        total_score=report.totalScore,
+        total_stars_1=get_star_safe(report.totalStars, 0, 0),
+        total_stars_2=get_star_safe(report.totalStars, 1, 0),
+        total_stars_3=get_star_safe(report.totalStars, 2, 0),
+        total_stars_4=get_star_safe(report.totalStars, 3, 0)
     )
     
-    # Añadir a la sesión de BD para obtener el ID generado (aunque no hacemos commit aún)
     db.add(db_session)
     db.flush() # Para obtener db_session.id
 
     # Crear objetos LevelAttempt
-    for level in report.historial_niveles_hechos:
+    for level in report.levelsCompleted:
         db_level = models.LevelAttempt(
             session_id=db_session.id,
-            level_number=level.nivel,
-            start_time=level.tiempo_nivel.t_inicio,
-            end_time=level.tiempo_nivel.t_final,
-            attempts=level.intentos,
-            score=level.puntaje,
-            star_destinations=level.estrellas.est_destinos,
-            star_time=level.estrellas.est_tiempo,
-            star_budget=level.estrellas.est_presupuesto,
-            star_life=level.estrellas.vida
+            level_number=level.levelNumber,
+            score=level.score,
+            completion_time=level.completionTime,
+            completion_date=level.completionDate,
+            level_start=level.levelStart,
+            level_end=level.levelEnd,
+            star_1=get_star_safe(level.estrellasCondiciones, 0, False),
+            star_2=get_star_safe(level.estrellasCondiciones, 1, False),
+            star_3=get_star_safe(level.estrellasCondiciones, 2, False),
+            star_4=get_star_safe(level.estrellasCondiciones, 3, False)
         )
         db.add(db_level)
 
