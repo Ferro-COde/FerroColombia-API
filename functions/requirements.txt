@@ -1,0 +1,5 @@
+firebase-functions
+firebase-admin
+flask
+pydantic
+email-validator
