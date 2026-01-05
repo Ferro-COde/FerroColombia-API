@@ -1,106 +1,152 @@
-# API Juego
+# API Juego - FerroColombia (Firebase Edition)
 
-API para recolección de datos de sesiones de juego FerroColombia (proyecto de grado), construida con FastAPI y SQLAlchemy.
+API para la recolección de datos y analítica de sesiones de juego para el proyecto "FerroColombia".
+Esta versión está construida sobre una arquitectura **Serverless** utilizando **Google Cloud Functions (2nd Gen)**, **Firestore** y **Flask**.
 
-## Descripción
+## 🚀 Tecnologías
 
-Esta API permite registrar reportes de sesiones de juego, incluyendo información del jugador, puntajes, tiempos, y detalles por nivel.
+* **Runtime:** Python 3.12
+* **Framework Web:** Flask (dentro de Cloud Functions)
+* **Base de Datos:** Google Cloud Firestore (NoSQL)
+* **Validación de Datos:** Pydantic
+* **Infraestructura:** Firebase Cloud Functions
 
-## Requisitos
+## 📋 Requisitos Previos
 
-* Python 3.8+
-* Dependencias listadas en `requirements.txt`:
-    * fastapi
-    * uvicorn
-    * sqlalchemy
-    * pydantic
-
-## Instalación
-
-1.  **Clonar el repositorio** (si aplica) o navegar a la carpeta del proyecto.
-
-2.  **Crear un entorno virtual**:
+1.  **Python 3.12** instalado.
+2.  **Node.js y npm** (para las herramientas de Firebase).
+3.  **Firebase CLI** instalado globalmente:
     ```bash
-    python -m venv .venv
+    npm install -g firebase-tools
+    ```
+4.  Haber iniciado sesión en Firebase:
+    ```bash
+    firebase login
     ```
 
-3.  **Activar el entorno virtual**:
-    *   En Windows:
-        ```bash
-        .venv\Scripts\activate
-        ```
-    *   En macOS/Linux:
-        ```bash
-        source .venv/bin/activate
-        ```
+## 🛠️ Instalación y Configuración
 
-4.  **Instalar las dependencias**:
+1.  **Navegar a la carpeta del proyecto** (donde está este README).
+
+2.  **Entrar a la carpeta de funciones**:
+    ```bash
+    cd functions
+    ```
+
+3.  **Crear y activar un entorno virtual** (opcional pero recomendado para desarrollo local):
+    ```bash
+    python -m venv venv
+    # Windows
+    venv\Scripts\activate
+    # Mac/Linux
+    source venv/bin/activate
+    ```
+
+4.  **Instalar dependencias**:
     ```bash
     pip install -r requirements.txt
     ```
 
-## Ejecución
+## 💻 Ejecución Local (Emuladores)
 
-Para iniciar el servidor de desarrollo, ejecuta el siguiente comando desde la raíz del proyecto:
+Para probar la API en tu máquina sin subirla a la nube, utiliza la **Firebase Emulator Suite**. Esto levantará un servidor local que simula Cloud Functions y Firestore.
+
+Desde la raíz del proyecto:
 
 ```bash
-uvicorn app.main:app --reload
+firebase emulators:start
+
 ```
 
-La API estará disponible en `http://127.0.0.1:8000`.
+La API estará disponible generalmente en:
+`http://127.0.0.1:5001/ferrocode-c5bb9/us-central1/api_ferro`
 
-## Documentación Interactiva
+*(Revisa la consola para confirmar el puerto y la URL exacta)*.
 
-FastAPI genera documentación automática. Una vez que el servidor esté corriendo, puedes acceder a:
+## ☁️ Despliegue a Producción
 
-*   **Swagger UI**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
-*   **ReDoc**: [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
+Para subir tu API a Google Cloud:
 
-## Endpoints Principales
+```bash
+firebase deploy --only functions
 
-### `GET /`
-
-Verifica que la API esté funcionando.
-
-**Respuesta:**
-```json
-{
-  "message": "API de Juego funcionando correctamente"
-}
 ```
 
-### `POST /reportes/`
+Esto generará la URL pública de producción (ej: `https://us-central1-ferrocode-c5bb9.cloudfunctions.net/api_ferro`).
 
-Registra un nuevo reporte de sesión de juego.
+## 📡 Endpoints de la API
 
-**Body (JSON):**
+La API expone una única función principal (`api_ferro`) que enruta internamente a los siguientes endpoints:
+
+### 1. Guardar Sesión de Juego
+
+**POST** `/session`
+
+Guarda el resumen consolidado al finalizar una partida.
+
+**Cuerpo (JSON):**
 
 ```json
 {
-    "playerID": "b4c8351b-f2ab-48e4-b826-a4a258d12f7c",
-    "totalScore": 9717,
-    "totalStars": [3, 3, 3, 3],
-    "levelsCompleted": [
-        {
-            "levelNumber": 1,
-            "score": 2984,
-            "estrellasCondiciones": [true, true, true, true],
-            "completionTime": 49.257,
-            "completionDate": "2026-01-02 00:24:32.318",
-            "levelStart": "2026-01-02 22:50:53.854",
-            "levelEnd": "2026-01-02 00:24:32.318"
-        },
-        {
-            "levelNumber": 2,
-            "score": 2955,
-            "estrellasCondiciones": [true, true, true, true],
-            "completionTime": 90.518,
-            "completionDate": "2026-01-02 00:47:44.940",
-            "levelStart": "2026-01-02 00:45:19.142",
-            "levelEnd": "2026-01-02 00:47:44.940"
-        }
-    ],
-    "sessionStart": "2026-01-02 23:06:26.642",
-    "sessionEnd": "2026-01-02 23:08:27.705"
+  "playerID": "jugador_123",
+  "totalScore": 5000,
+  "totalStars": [3, 2, 0, 1],
+  "levelsCompleted": [
+    {
+      "levelNumber": 1,
+      "score": 3000,
+      "estrellasCondiciones": [true, true, true],
+      "completionTime": 120.5,
+      "completionDate": "2026-01-05T10:00:00.000",
+      "levelStart": "2026-01-05T09:58:00.000",
+      "levelEnd": "2026-01-05T10:00:00.000"
+    }
+  ],
+  "sessionStart": "2026-01-05T09:50:00.000",
+  "sessionEnd": "2026-01-05T10:05:00.000"
 }
+
+```
+
+### 2. Registrar Log de Nivel (Telemetría)
+
+**POST** `/log`
+
+Registra eventos individuales por intento de nivel (victorias, derrotas, abandonos). Ideal para mapas de calor.
+
+**Cuerpo (JSON):**
+
+```json
+{
+  "playerID": "jugador_123",
+  "sessionID": "sesion_uuid_unica",
+  "levelNumber": 2,
+  "status": "DERROTA",
+  "causeOfFailure": "Descarrilamiento",
+  "score": 500,
+  "durationSeconds": 45.2,
+  "budgetUsed": 1200.0,
+  "trainTravelTime": 15.5,
+  "clickData": [
+    {"x": 100, "y": 250},
+    {"x": 110, "y": 260}
+  ],
+  "timestamp": "2026-01-05T10:02:00.000"
+}
+
+```
+
+## 📂 Estructura del Proyecto
+
+* `firebase.json`: Configuración de despliegue de Firebase.
+* `functions/`: Código fuente de la API (Python).
+* `main.py`: Punto de entrada y definición de rutas Flask.
+* `schemas.py`: Modelos Pydantic para validación.
+* `database.py`: Conexión a Firestore.
+* `requirements.txt`: Dependencias de Python.
+
+
+
+```
+
 ```
